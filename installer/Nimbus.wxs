@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+
+  <Package Name="Nimbus"
+           Manufacturer="The Fugier Group"
+           Version="$(var.Version)"
+           UpgradeCode="2B07ADE4-3DC4-4209-B1A1-6A1E6A58E125"
+           Scope="perMachine"
+           Compressed="yes">
+
+    <SummaryInformation Description="Nimbus - renames photos and videos by capture date" />
+
+    <!-- Allow clean in-place upgrades; block downgrades. -->
+    <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <!-- Add/Remove Programs icon + metadata -->
+    <Icon Id="NimbusIcon" SourceFile="..\src\Nimbus\Resources\Nimbus.ico" />
+    <Property Id="ARPPRODUCTICON" Value="NimbusIcon" />
+
+    <!-- Install to Program Files\Nimbus -->
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="Nimbus" />
+    </StandardDirectory>
+
+    <!-- Start menu shortcut folder -->
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="AppMenuFolder" Name="Nimbus" />
+    </StandardDirectory>
+
+    <!-- Desktop (for the desktop shortcut) -->
+    <StandardDirectory Id="DesktopFolder" />
+
+    <Feature Id="Main" Title="Nimbus" Level="1">
+      <ComponentGroupRef Id="AppFiles" />
+      <ComponentRef Id="StartMenuShortcut" />
+      <ComponentRef Id="DesktopShortcut" />
+    </Feature>
+
+    <!-- Every published (framework-dependent) file. Published without .pdb symbols. -->
+    <ComponentGroup Id="AppFiles" Directory="INSTALLFOLDER">
+      <Files Include="app\**" />
+    </ComponentGroup>
+
+    <Component Id="StartMenuShortcut" Directory="AppMenuFolder" Guid="*">
+      <Shortcut Id="NimbusShortcut"
+                Name="Nimbus"
+                Description="Renames photos and videos by capture date"
+                Target="[INSTALLFOLDER]Nimbus.exe"
+                WorkingDirectory="INSTALLFOLDER"
+                Icon="NimbusIcon" />
+      <RemoveFolder Id="RemoveAppMenuFolder" Directory="AppMenuFolder" On="uninstall" />
+      <RegistryValue Root="HKMU" Key="Software\The Fugier Group\Nimbus"
+                     Name="installed" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+
+    <Component Id="DesktopShortcut" Directory="DesktopFolder" Guid="*">
+      <Shortcut Id="NimbusDesktopShortcut"
+                Name="Nimbus"
+                Description="Renames photos and videos by capture date"
+                Target="[INSTALLFOLDER]Nimbus.exe"
+                WorkingDirectory="INSTALLFOLDER"
+                Icon="NimbusIcon" />
+      <RegistryValue Root="HKMU" Key="Software\The Fugier Group\Nimbus"
+                     Name="desktopShortcut" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+
+    <!-- Wizard UI with install-folder selection -->
+    <WixVariable Id="WixUILicenseRtf" Value="license.rtf" />
+    <ui:WixUI Id="WixUI_InstallDir" InstallDirectory="INSTALLFOLDER" />
+
+  </Package>
+</Wix>

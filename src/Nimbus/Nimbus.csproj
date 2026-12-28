@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <!-- Nimbus is a 64-bit app (matches the win-x64 installer publish). The publish
+         RID lives in installer/build.ps1; PlatformTarget makes the build itself x64. -->
+    <PlatformTarget>x64</PlatformTarget>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>Nimbus</RootNamespace>
+    <AssemblyName>Nimbus</AssemblyName>
+    <ApplicationTitle>Nimbus</ApplicationTitle>
+    <ApplicationIcon>Resources\Nimbus.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <!-- Assembly metadata (surfaces in the exe's file properties / About). -->
+  <PropertyGroup>
+    <Product>Nimbus</Product>
+    <Authors>Dale Fugier</Authors>
+    <Company>The Fugier Group</Company>
+    <Copyright>Copyright © 2026 The Fugier Group</Copyright>
+    <Description>Renames photos and videos based on the date and time they were captured.</Description>
+    <!-- Single source of truth for the version. AssemblyVersion/FileVersion and the
+         MSI version (via installer/build.ps1) are all derived from this. -->
+    <Version>1.0.1</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Eto.Forms" Version="2.11.0" />
+    <PackageReference Include="Eto.Platform.Wpf" Version="2.11.0" />
+    <PackageReference Include="MetadataExtractor" Version="2.9.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Embedded so the Eto app can load them at runtime (title bar icon, About box). -->
+    <EmbeddedResource Include="Resources\Nimbus.ico" />
+    <EmbeddedResource Include="Resources\Nimbus.jpg" />
+  </ItemGroup>
+
+</Project>
